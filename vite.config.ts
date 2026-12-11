@@ -6,10 +6,14 @@ import {fileURLToPath} from 'url';
 import {defineConfig} from 'vite';
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
+const rawBasePath = process.env.VITE_BASE_PATH;
+const resolvedBase = rawBasePath
+  ? `${rawBasePath.replace(/\/+$/, '')}/`
+  : './';
 
 export default defineConfig(() => {
   return {
-    base: process.env.VITE_BASE_PATH || './',
+    base: resolvedBase,
     plugins: [
       react(),
       tailwindcss(),
