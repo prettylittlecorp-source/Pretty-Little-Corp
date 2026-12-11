@@ -1,3 +1,5 @@
+import { resolveAssetUrl } from '../utils/storeLogic';
+
 interface BrandLogoProps {
   variant?: 'crest' | 'full';
   className?: string;
@@ -25,7 +27,7 @@ export function BrandLogo({
       aria-hidden={decorative || undefined}
     >
       <img
-        src={BRAND_LOGO_SRC}
+        src={resolveAssetUrl(BRAND_LOGO_SRC)}
         alt={decorative ? '' : alt}
         className="h-full w-full object-contain mix-blend-multiply pointer-events-none"
         style={{

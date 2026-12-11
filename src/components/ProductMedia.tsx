@@ -1,5 +1,6 @@
 import { Gem } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { resolveAssetUrl } from '../utils/storeLogic';
 
 interface ProductMediaProps {
   name: string;
@@ -34,7 +35,7 @@ export function ProductMedia({
   return (
     <div className={`overflow-hidden bg-[#F7E9EE] ${className}`}>
       <img
-        src={image}
+        src={resolveAssetUrl(image)}
         alt={name}
         referrerPolicy="no-referrer"
         loading={priority ? 'eager' : 'lazy'}

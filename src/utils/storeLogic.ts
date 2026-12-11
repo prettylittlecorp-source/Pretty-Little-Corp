@@ -63,6 +63,42 @@ export function filterAndSortProducts(
   return sorted;
 }
 
+export function getRuntimeBaseUrl(): string {
+  const meta = import.meta as { env?: { BASE_URL?: string } };
+  return meta.env?.BASE_URL ?? './';
+}
+
+export function resolveAssetUrl(
+  assetPath: string,
+  baseUrl: string = getRuntimeBaseUrl()
+): string {
+  const trimmed = assetPath.trim();
+  if (
+    !trimmed ||
+    trimmed.startsWith('./') ||
+    trimmed.startsWith('../') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('data:') ||
+    trimmed.startsWith('blob:')
+  ) {
+    return trimmed;
+  }
+
+  const normalizedBase = baseUrl === './'
+    ? './'
+    : baseUrl.endsWith('/')
+      ? baseUrl
+      : `${baseUrl}/`;
+
+  if (normalizedBase !== '/' && normalizedBase !== './' && trimmed.startsWith(normalizedBase)) {
+    return trimmed;
+  }
+
+  const cleanPath = trimmed.startsWith('/') ? trimmed.slice(1) : trimmed;
+  return `${normalizedBase}${cleanPath}`;
+}
+
 export function resolveProductMedia(
   product: Pick<JewelryProduct, 'image' | 'finishImages'>,
   finish: MetalFinish

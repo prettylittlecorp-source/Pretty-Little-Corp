@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { STORY_ATELIER_IMAGE } from '../data/catalog';
+import { resolveAssetUrl } from '../utils/storeLogic';
 import { BrandLogo } from './BrandLogo';
 
 export function StorySection() {
@@ -18,7 +19,7 @@ export function StorySection() {
                 <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F4DCE5]">
                   {!atelierImgError ? (
                     <img
-                      src={STORY_ATELIER_IMAGE}
+                      src={resolveAssetUrl(STORY_ATELIER_IMAGE)}
                       alt="Pretty Little Corp. atelier flatlay with blush velvet ring boxes, satin ribbon, freshwater pearls, and goldsmith calipers"
                       referrerPolicy="no-referrer"
                       loading="lazy"

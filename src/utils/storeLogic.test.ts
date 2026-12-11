@@ -5,6 +5,7 @@ import {
   calculateCartSummary,
   filterAndSortProducts,
   FREE_SHIPPING_THRESHOLD,
+  resolveAssetUrl,
   resolveProductMedia,
   STANDARD_SHIPPING_COST,
   updateCartItemQuantity,
@@ -128,4 +129,31 @@ test('every offered finish on every catalog item maps to a dedicated studio phot
   const pendant = JEWELRY_CATALOG.find((p) => p.id === 'coquette-bow-pearl-pendant')!;
   const bag = upsertCartItem([], pendant, 'Sterling Silver', '16 in', 1);
   assert.equal(bag[0].image, resolveProductMedia(pendant, 'Sterling Silver'));
+});
+
+test('resolveAssetUrl handles root, relative, and GitHub Pages subpath bases cleanly', () => {
+  assert.equal(
+    resolveAssetUrl('/src/assets/images/hero.jpg', './'),
+    './src/assets/images/hero.jpg'
+  );
+  assert.equal(
+    resolveAssetUrl('/assets/aistudio/image_c84f1670.png', '/Pretty-Little-Corp/'),
+    '/Pretty-Little-Corp/assets/aistudio/image_c84f1670.png'
+  );
+  assert.equal(
+    resolveAssetUrl('/assets/aistudio/image_c84f1670.png', '/Pretty-Little-Corp'),
+    '/Pretty-Little-Corp/assets/aistudio/image_c84f1670.png'
+  );
+  assert.equal(
+    resolveAssetUrl('/Pretty-Little-Corp/assets/aistudio/image_c84f1670.png', '/Pretty-Little-Corp/'),
+    '/Pretty-Little-Corp/assets/aistudio/image_c84f1670.png'
+  );
+  assert.equal(
+    resolveAssetUrl('/src/assets/images/hero.jpg', '/'),
+    '/src/assets/images/hero.jpg'
+  );
+  assert.equal(
+    resolveAssetUrl('https://cdn.example.com/ring.jpg', '/Pretty-Little-Corp/'),
+    'https://cdn.example.com/ring.jpg'
+  );
 });

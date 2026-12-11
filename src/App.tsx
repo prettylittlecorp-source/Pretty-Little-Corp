@@ -18,6 +18,7 @@ import type {
 import {
   calculateCartSummary,
   filterAndSortProducts,
+  resolveAssetUrl,
   updateCartItemQuantity,
   upsertCartItem,
 } from './utils/storeLogic';
@@ -234,7 +235,7 @@ export default function App() {
                 <div className="h-full min-h-[280px] sm:min-h-[360px] w-full overflow-hidden rounded-xl bg-[#F4DCE5]">
                   {!heroImgError ? (
                     <img
-                      src={HERO_CAMPAIGN_IMAGE}
+                      src={resolveAssetUrl(HERO_CAMPAIGN_IMAGE)}
                       alt="Pretty Little Corp. signature 18k gold bow pearl necklace, mother-of-pearl hoops, and blush heart ring on travertine"
                       referrerPolicy="no-referrer"
                       onError={() => setHeroImgError(true)}
