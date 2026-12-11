@@ -1,0 +1,6 @@
+{
+  "name": "Pretty Little Corp.",
+  "description": "Cute and fashionable demi-fine jewelry boutique offering 18k gold vermeil necklaces, blush heart rings, pearl hoops, and curated gift sets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
